@@ -1,0 +1,85 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* ─── CSS Variables — Dark (default) ──────────────────────── */
+  :root {
+    --bg-base:    #0f131a;
+    --bg-card:    #1e2329;
+    --bg-muted:   #141820;
+    --bg-input:   #1e2329;
+    --border:     rgba(255,255,255,0.08);
+    --border-hover: rgba(255,255,255,0.15);
+    --text-primary:   #f1f5f9;
+    --text-secondary: #94a3b8;
+    --text-muted:     #64748b;
+  }
+
+  /* ─── CSS Variables — Light ───────────────────────────────── */
+  html:not(.dark) {
+    --bg-base:    #f1f5f9;
+    --bg-card:    #ffffff;
+    --bg-muted:   #e2e8f0;
+    --bg-input:   #f8fafc;
+    --border:     rgba(0,0,0,0.08);
+    --border-hover: rgba(0,0,0,0.16);
+    --text-primary:   #0f172a;
+    --text-secondary: #475569;
+    --text-muted:     #94a3b8;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background-color: var(--bg-base);
+    color: var(--text-primary);
+    @apply antialiased;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+    transition: background-color 0.25s ease, color 0.2s ease;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 5px; height: 5px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border-hover); border-radius: 9999px; }
+  ::-webkit-scrollbar-thumb:hover { background: rgba(100,116,139,0.4); }
+
+  input[type='date'],
+  input[type='number'],
+  input[type='text'],
+  input[type='email'],
+  input[type='password'] { color-scheme: dark; }
+
+  html:not(.dark) input[type='date'],
+  html:not(.dark) input[type='number'],
+  html:not(.dark) input[type='text'],
+  html:not(.dark) input[type='email'],
+  html:not(.dark) input[type='password'] { color-scheme: light; }
+
+  select option { background: var(--bg-card); color: var(--text-primary); }
+
+  input[type='number']::-webkit-inner-spin-button,
+  input[type='number']::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+  input[type='number'] { -moz-appearance: textfield; }
+}
+
+/* ─── Theme-aware utility classes ─────────────────────────────── */
+@layer components {
+  .theme-bg-base  { background-color: var(--bg-base); }
+  .theme-bg-card  { background-color: var(--bg-card); }
+  .theme-bg-muted { background-color: var(--bg-muted); }
+  .theme-bg-input { background-color: var(--bg-input); }
+  .theme-border   { border-color: var(--border); }
+  .theme-text     { color: var(--text-primary); }
+  .theme-text-secondary { color: var(--text-secondary); }
+  .theme-text-muted     { color: var(--text-muted); }
+
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-hover) transparent;
+  }
+}
